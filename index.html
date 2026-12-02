@@ -1,0 +1,956 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>企業のための生成AI活用セミナー</title>
+<meta name="description" content="2026年12月4日開催 企業のための生成AI活用セミナー 配布資料（スマホ版）">
+<meta name="theme-color" content="#0f1830">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Inter:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0f1830; --navy2:#1B3A6B; --ink:#1F2A44; --blue:#2F6FD0; --sky:#DCE8F8;
+  --gold:#F2B544; --orange:#C25E00; --bg:#F6F8FC; --card:#fff; --muted:#5b6782; --line:#e3e8f2;
+  --radius:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:"Noto Sans JP",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.75;font-size:16px;overflow-x:hidden}
+img{max-width:100%}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:560px;margin:0 auto;padding:0 20px}
+section{position:relative}
+.pad{padding:72px 0}
+h2{font-size:clamp(24px,7vw,32px);line-height:1.35;font-weight:900;letter-spacing:.02em;margin-bottom:12px}
+.lead{color:var(--muted);font-size:15px;margin-bottom:28px}
+.kicker{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--blue);background:var(--sky);padding:4px 12px;border-radius:99px;margin-bottom:14px}
+.note{font-size:12px;color:var(--muted);margin-top:18px}
+strong.mark{background:linear-gradient(transparent 60%,rgba(242,181,68,.55) 60%);font-weight:900}
+
+/* ---------- progress / header ---------- */
+#bar{position:fixed;top:0;left:0;height:4px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--blue),var(--gold));z-index:50}
+#stepTag{position:fixed;top:12px;left:50%;transform:translate(-50%,-60px);background:rgba(15,24,48,.88);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;font-size:12px;font-weight:700;padding:6px 14px;border-radius:99px;z-index:49;transition:transform .4s;white-space:nowrap;max-width:calc(100% - 32px);overflow:hidden;text-overflow:ellipsis}
+#stepTag.show{transform:translate(-50%,0)}
+
+/* ---------- reveal ---------- */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.12s}.rv.d2{transition-delay:.24s}.rv.d3{transition-delay:.36s}.rv.d4{transition-delay:.48s}.rv.d5{transition-delay:.6s}
+
+/* ---------- hero ---------- */
+#hero{height:100svh;min-height:560px;background:radial-gradient(120% 80% at 50% 0%,#1d3a72 0%,var(--navy) 60%);color:#fff;overflow:hidden;display:flex;align-items:center}
+#net{position:absolute;inset:0;width:100%;height:100%}
+.hero-in{position:relative;z-index:2;width:100%}
+.hero-label{font-size:13px;letter-spacing:.2em;color:var(--gold);font-weight:700;margin-bottom:18px}
+.hero-title{font-size:clamp(30px,9.4vw,46px);font-weight:900;line-height:1.3}
+.hero-title span{display:inline-block;opacity:0;transform:translateY(.6em) rotate(6deg);filter:blur(6px);animation:ch .9s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes ch{to{opacity:1;transform:none;filter:none}}
+.hero-sub{margin-top:22px;font-size:clamp(17px,5vw,21px);font-weight:700;opacity:0;animation:fade 1s 1.6s forwards}
+.hero-sub em{font-style:normal;color:var(--gold)}
+.hero-meta{margin-top:30px;font-size:13px;color:#b9c6e4;opacity:0;animation:fade 1s 2s forwards;border-left:2px solid var(--gold);padding-left:12px}
+@keyframes fade{to{opacity:1}}
+.scroll-hint{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:2;color:#b9c6e4;font-size:11px;letter-spacing:.2em;text-align:center;opacity:0;animation:fade 1s 2.6s forwards}
+.scroll-hint i{display:block;width:1px;height:42px;margin:8px auto 0;background:linear-gradient(#fff,transparent);animation:drip 1.8s infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ---------- goals ---------- */
+.goal{display:flex;gap:16px;align-items:center;background:var(--card);border-radius:var(--radius);padding:18px;margin-bottom:12px;box-shadow:0 6px 24px rgba(31,42,68,.06)}
+.num{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-family:Inter,sans-serif;font-weight:900;background:var(--navy2);color:#fff}
+.goal p{font-weight:700;line-height:1.5}
+.flow{display:flex;gap:8px;overflow-x:auto;padding:6px 2px 14px;margin-top:22px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.flow::-webkit-scrollbar{display:none}
+.flow div{flex:none;scroll-snap-align:start;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14px;font-weight:700;position:relative}
+.flow div small{display:block;font-family:Inter,sans-serif;font-size:10px;color:var(--blue);letter-spacing:.1em}
+.swipe{font-size:11px;color:var(--muted)}
+
+/* ---------- moyamoya bubbles ---------- */
+#moya{background:linear-gradient(#F6F8FC,#e9eef8)}
+.bubbles{position:relative;height:330px;margin:10px 0 18px}
+.bub{position:absolute;padding:12px 16px;background:#fff;border-radius:22px;font-size:14px;font-weight:700;box-shadow:0 8px 24px rgba(31,42,68,.1);animation:float 6s ease-in-out infinite;transition:opacity .6s,transform .6s,filter .6s;max-width:70%}
+.bub::after{content:"";position:absolute;bottom:-6px;left:22px;width:14px;height:14px;background:#fff;transform:rotate(45deg);border-radius:3px}
+@keyframes float{50%{translate:0 -10px}}
+.bubbles.clear .bub{opacity:0;transform:scale(1.4);filter:blur(8px)}
+.bubbles .answer{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font-weight:900;font-size:20px;line-height:1.6;opacity:0;transform:scale(.9);transition:.8s .3s;pointer-events:none}
+.bubbles.clear .answer{opacity:1;transform:none}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--navy2);color:#fff;font-weight:700;padding:14px 22px;border-radius:99px;box-shadow:0 8px 20px rgba(27,58,107,.25);transition:transform .2s}
+.btn:active{transform:scale(.96)}
+.btn.gold{background:var(--gold);color:var(--ink);box-shadow:0 8px 20px rgba(242,181,68,.35)}
+.center{text-align:center}
+
+/* ---------- STEP divider (glide) ---------- */
+.step{height:170vh;background:var(--navy);color:#fff}
+.step .stick{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;align-items:center}
+.step .big{position:absolute;right:-4vw;top:50%;font-family:Inter,sans-serif;font-weight:900;font-size:62vw;line-height:1;color:transparent;-webkit-text-stroke:1.5px rgba(242,181,68,.35);transform:translateY(calc(-50% + (0.5 - var(--p,0)) * 40vh))}
+@media(min-width:600px){.step .big{font-size:340px}}
+.step .t{position:relative;z-index:2;opacity:calc(var(--p,0) * 3 - .4);transform:translateY(calc((1 - min(var(--p,0) * 2.2, 1)) * 60px))}
+.step .t small{font-family:Inter,sans-serif;color:var(--gold);letter-spacing:.25em;font-size:13px;font-weight:900}
+.step .t h2{font-size:clamp(28px,8.5vw,40px);margin-top:8px}
+.step .t p{color:#b9c6e4;margin-top:10px}
+
+/* ---------- venn ---------- */
+.venn{width:100%;max-width:340px;margin:0 auto;display:block}
+.venn circle{fill:none;stroke-width:3;stroke-dasharray:1000;stroke-dashoffset:1000;transition:stroke-dashoffset 1.8s ease}
+.in .venn circle{stroke-dashoffset:0}
+.venn .inner{transition-delay:.9s}
+.venn text{font-weight:900;opacity:0;transition:opacity .8s 1.6s}
+.in .venn text{opacity:1}
+.venn .pulse{fill:rgba(242,181,68,.18);transform-origin:170px 190px;animation:pulse 2.6s 2.4s infinite;opacity:0}
+.in .venn .pulse{opacity:1}
+@keyframes pulse{0%{transform:scale(.8);opacity:.8}100%{transform:scale(1.35);opacity:0}}
+.ex2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.ex2 div{background:#fff;border-radius:14px;padding:14px;font-size:13px}
+.ex2 b{display:block;font-size:12px;color:var(--blue);margin-bottom:4px}
+.ex2 div:last-child b{color:var(--orange)}
+
+/* ---------- demo panel (search vs AI) ---------- */
+.tabs{display:flex;background:#e4eaf5;border-radius:99px;padding:4px;margin-bottom:14px}
+.tabs button{flex:1;padding:10px;border-radius:99px;font-weight:700;font-size:14px;color:var(--muted);transition:.3s}
+.tabs button.on{background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.phone{background:#fff;border-radius:22px;box-shadow:0 14px 40px rgba(31,42,68,.12);padding:18px;min-height:290px;position:relative;overflow:hidden}
+.inputbox{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px;min-height:46px}
+.inputbox .ic{flex:none;width:18px;height:18px;border-radius:50%;border:2px solid var(--muted);position:relative}
+.inputbox .ic::after{content:"";position:absolute;width:7px;height:2px;background:var(--muted);right:-6px;bottom:-3px;transform:rotate(45deg)}
+.caret::after{content:"";display:inline-block;width:2px;height:1em;background:var(--blue);vertical-align:-2px;margin-left:1px;animation:blink .8s infinite}
+@keyframes blink{50%{opacity:0}}
+.results{margin-top:14px}
+.res{padding:10px 0;border-bottom:1px solid var(--line);opacity:0;transform:translateY(10px);transition:.5s}
+.res.in{opacity:1;transform:none}
+.res i{display:block;font-style:normal;font-size:11px;color:#1a7f37}
+.res b{display:block;color:#1a4fb8;font-size:14px}
+.res span{display:block;height:8px;background:#eef1f6;border-radius:4px;margin-top:6px;width:90%}
+.aiout{margin-top:14px;font-size:14px;white-space:pre-wrap;line-height:1.8}
+.panel-foot{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.panel-foot div{background:#fff;border-radius:14px;padding:12px;font-size:13px}
+.panel-foot b{display:block;font-size:12px;color:var(--muted)}
+.callout{background:var(--navy2);color:#fff;border-radius:var(--radius);padding:20px;margin-top:22px;font-weight:700;line-height:1.7}
+.callout small{display:block;font-weight:400;color:#b9c6e4;margin-top:6px}
+
+/* ---------- flip cards ---------- */
+.grid6{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.flip{perspective:900px;height:150px}
+.flip .in2{position:relative;width:100%;height:100%;transition:transform .7s cubic-bezier(.3,.7,.2,1);transform-style:preserve-3d}
+.flip.open .in2{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;border-radius:16px;padding:16px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center}
+.flip .f{background:#fff;box-shadow:0 6px 20px rgba(31,42,68,.07);font-weight:900;line-height:1.45}
+.flip .f .ico{font-size:30px;margin-bottom:8px}
+.flip .f small{font-weight:400;font-size:11px;color:var(--muted);margin-top:6px}
+.flip .b{background:linear-gradient(140deg,var(--blue),var(--navy2));color:#fff;transform:rotateY(180deg);font-size:14px;font-weight:700}
+.flip .b small{font-size:11px;color:var(--gold);font-weight:700;margin-bottom:6px;letter-spacing:.1em}
+
+/* ---------- dept tabs ---------- */
+.dept{background:#fff;border-radius:var(--radius);padding:22px;box-shadow:0 10px 30px rgba(31,42,68,.08);min-height:200px}
+.dept li{list-style:none;padding:12px 0 12px 34px;border-bottom:1px dashed var(--line);position:relative;font-weight:700;opacity:0;transform:translateX(-12px);animation:slide .5s forwards}
+.dept li:last-child{border:0}
+.dept li::before{content:"";position:absolute;left:0;top:13px;width:22px;height:22px;border-radius:7px;background:var(--sky)}
+.dept li::after{content:"";position:absolute;left:7px;top:18px;width:8px;height:5px;border-left:2.5px solid var(--blue);border-bottom:2.5px solid var(--blue);transform:rotate(-45deg)}
+.dept li:nth-child(2){animation-delay:.12s}.dept li:nth-child(3){animation-delay:.24s}
+@keyframes slide{to{opacity:1;transform:none}}
+
+/* ---------- chat ---------- */
+.chat{display:flex;flex-direction:column;gap:12px}
+.msg{max-width:86%;padding:12px 16px;border-radius:18px;font-size:14px;line-height:1.7;opacity:0;transform:translateY(14px) scale(.97);transition:.6s cubic-bezier(.2,.7,.2,1)}
+.msg.in{opacity:1;transform:none}
+.msg .who{display:block;font-size:11px;font-weight:700;margin-bottom:2px;opacity:.7}
+.msg.boss{background:#fff;box-shadow:0 4px 14px rgba(31,42,68,.08);border-bottom-left-radius:4px}
+.msg.me{align-self:flex-end;background:#e8eefb;border-bottom-right-radius:4px;font-style:italic;color:var(--muted)}
+.msg.user{align-self:flex-end;background:var(--blue);color:#fff;border-bottom-right-radius:4px}
+.msg.ai{background:#fff;box-shadow:0 4px 14px rgba(31,42,68,.08);border-bottom-left-radius:4px;white-space:pre-wrap}
+.typing{display:inline-flex;gap:4px}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:bounce 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes bounce{40%{transform:translateY(-5px);opacity:.4}}
+.steps3{counter-reset:s;margin-top:24px}
+.steps3 div{display:flex;align-items:center;gap:14px;padding:14px 0;font-weight:700;border-bottom:1px solid var(--line)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tags span{background:#fff4e0;color:var(--orange);font-weight:700;font-size:13px;padding:7px 12px;border-radius:99px}
+
+/* ---------- before/after ---------- */
+.switch{display:flex;align-items:center;justify-content:center;gap:12px;font-weight:700;font-size:14px;margin-bottom:16px}
+.tg{width:58px;height:32px;border-radius:99px;background:#cfd8e8;position:relative;transition:.3s}
+.tg::after{content:"";position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.2);transition:.35s cubic-bezier(.3,1.4,.5,1)}
+.tg.on{background:var(--blue)}
+.tg.on::after{left:30px}
+.switch .l{color:var(--muted);transition:.3s}.switch .l.on{color:var(--ink)}
+.ba{background:#fff;border-radius:var(--radius);padding:20px;box-shadow:0 10px 30px rgba(31,42,68,.08);position:relative;min-height:260px}
+.ba .badge{position:absolute;top:-12px;left:20px;background:var(--muted);color:#fff;font-size:12px;font-weight:700;padding:4px 12px;border-radius:99px;transition:.3s}
+.ba.after .badge{background:var(--orange)}
+.ba .subj{font-weight:900;margin:6px 0 10px;line-height:1.5}
+.ba .body{font-size:14px;color:var(--muted)}
+.ba mark{background:rgba(242,181,68,.4);color:var(--ink);border-radius:3px;padding:0 2px}
+.ba .swap{transition:opacity .35s}
+.ba .swap.fade{opacity:0}
+.meter{margin-top:16px}
+.meter .row{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--muted)}
+.meter .track{height:10px;background:#eef1f6;border-radius:99px;overflow:hidden;margin:4px 0 10px}
+.meter .fill{height:100%;width:20%;background:linear-gradient(90deg,var(--blue),var(--gold));border-radius:99px;transition:width .9s cubic-bezier(.3,.8,.2,1)}
+
+/* ---------- prompt builder ---------- */
+.pb-chips{display:grid;gap:10px}
+.chip{display:flex;align-items:center;gap:12px;background:#fff;border:2px solid var(--line);border-radius:16px;padding:14px;text-align:left;transition:.3s}
+.chip .n{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#eef1f6;font-family:Inter,sans-serif;font-weight:900;transition:.3s}
+.chip b{display:block;font-size:15px}
+.chip small{color:var(--muted);font-size:12px}
+.chip.on{border-color:var(--blue);background:#f1f6ff}
+.chip.on .n{background:var(--blue);color:#fff}
+.prompt{margin-top:16px;background:var(--navy);color:#fff;border-radius:16px;padding:16px;font-size:14px;min-height:82px;line-height:1.8}
+.prompt small{display:block;color:var(--gold);font-size:11px;font-weight:700;letter-spacing:.1em;margin-bottom:4px}
+.prompt span{transition:color .4s}
+.prompt .new{color:var(--gold)}
+.tip{background:#fff;border-radius:16px;padding:16px;margin-top:16px;font-size:14px;display:flex;gap:10px}
+
+/* ---------- partner ---------- */
+.partner{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.partner > div{border-radius:var(--radius);padding:18px 14px;text-align:center}
+.partner .h{background:var(--navy2);color:#fff}
+.partner .a{background:#fff;box-shadow:0 6px 20px rgba(31,42,68,.08)}
+.partner .face{font-size:38px}
+.partner h3{font-size:15px;margin:4px 0 10px}
+.partner li{list-style:none;font-size:13px;font-weight:700;padding:8px;border-radius:10px;margin-top:6px}
+.partner .h li{background:rgba(255,255,255,.1)}
+.partner .a li{background:var(--sky)}
+
+/* ---------- quiz ---------- */
+#quiz{background:var(--navy);color:#fff}
+#quiz .lead{color:#b9c6e4}
+.q{font-size:clamp(20px,6vw,26px);font-weight:900;line-height:1.55;margin-bottom:24px}
+.timer{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.ring{width:64px;height:64px;flex:none;position:relative}
+.ring svg{transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:6}
+.ring .bgc{stroke:rgba(255,255,255,.15)}
+.ring .fg{stroke:var(--gold);stroke-dasharray:176;stroke-dashoffset:0;stroke-linecap:round}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-family:Inter,sans-serif;font-size:20px}
+.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.choice{background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.15);border-radius:16px;padding:14px 6px;text-align:center;transition:.3s}
+.choice b{display:block;font-size:30px;font-family:Inter,sans-serif;line-height:1.2}
+.choice small{font-size:11px;color:#b9c6e4}
+.choice.sel{border-color:var(--gold);background:rgba(242,181,68,.15)}
+.choice.dim{opacity:.4}
+.qans{max-height:0;overflow:hidden;transition:max-height .8s ease}
+.qans.open{max-height:600px}
+.qans .box{margin-top:22px;background:#fff;color:var(--ink);border-radius:var(--radius);padding:20px}
+.qans h3{font-size:18px;margin-bottom:8px}
+.qans li{margin-left:1.2em;font-size:14px;margin-top:4px}
+
+/* ---------- cautions ---------- */
+.caut{display:grid;gap:12px}
+.caut div{background:#fff;border-radius:var(--radius);padding:18px 18px 18px 74px;position:relative;box-shadow:0 6px 20px rgba(31,42,68,.06)}
+.caut .num{position:absolute;left:18px;top:18px;background:var(--orange)}
+.caut b{display:block;line-height:1.5}
+.caut small{color:var(--muted);font-size:13px}
+
+/* ---------- check flow ---------- */
+.vflow{position:relative;padding-left:40px}
+.vflow::before{content:"";position:absolute;left:15px;top:8px;bottom:8px;width:3px;background:var(--line);border-radius:3px}
+.vflow .prog{position:absolute;left:15px;top:8px;width:3px;height:calc((100% - 16px) * var(--p,0));background:linear-gradient(var(--blue),var(--gold));border-radius:3px}
+.vflow div{position:relative;padding:12px 0;font-weight:700}
+.vflow div::before{content:"";position:absolute;left:-33px;top:16px;width:17px;height:17px;border-radius:50%;background:#fff;border:3px solid var(--line);transition:.4s}
+.vflow div.lit::before{border-color:var(--blue);background:var(--blue);box-shadow:0 0 0 5px rgba(47,111,208,.15)}
+.vflow div.last{color:var(--orange)}
+.checks{background:#fff;border-radius:var(--radius);padding:8px 18px;margin-top:20px}
+.checks label{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px;font-weight:500;cursor:pointer}
+.checks label:last-child{border:0}
+.checks input{appearance:none;-webkit-appearance:none;flex:none;width:24px;height:24px;border-radius:7px;border:2px solid #c3cce0;display:grid;place-items:center;transition:.2s}
+.checks input:checked{background:var(--blue);border-color:var(--blue)}
+.checks input:checked::after{content:"";width:9px;height:5px;border-left:2.5px solid #fff;border-bottom:2.5px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
+.checks .done{text-align:center;font-weight:900;color:var(--blue);padding:12px 0;display:none}
+
+/* ---------- personal vs company ---------- */
+.pc{background:#fff;border-radius:var(--radius);padding:22px;box-shadow:0 10px 30px rgba(31,42,68,.08);position:relative;overflow:hidden;min-height:300px}
+.pc .side{transition:opacity .5s,transform .5s}
+.pc .side.hide{opacity:0;transform:translateX(-30px);position:absolute;inset:22px;pointer-events:none}
+.pc .side.right.hide{transform:translateX(30px)}
+.pc h3{font-size:18px;margin-bottom:12px}
+.pc li{list-style:none;padding:10px 14px;margin-bottom:8px;border-radius:12px;background:#f1f4fa;font-weight:700;font-size:14px}
+.pc .company li{background:#fff4e0}
+
+/* ---------- stairs ---------- */
+.stairs{display:flex;align-items:flex-end;gap:6px;height:280px;margin-top:10px}
+.stairs div{flex:1;border-radius:12px 12px 4px 4px;background:linear-gradient(var(--blue),var(--navy2));color:#fff;padding:10px 8px;font-size:12px;font-weight:700;line-height:1.45;height:0;transition:height 1s cubic-bezier(.3,.8,.2,1);overflow:hidden;display:flex;flex-direction:column}
+.stairs div small{font-family:Inter,sans-serif;color:var(--gold);font-size:10px;letter-spacing:.1em}
+.in .stairs div:nth-child(1){height:30%}
+.in .stairs div:nth-child(2){height:52%;transition-delay:.2s}
+.in .stairs div:nth-child(3){height:74%;transition-delay:.4s}
+.in .stairs div:nth-child(4){height:100%;transition-delay:.6s;background:linear-gradient(var(--gold),var(--orange))}
+.stairs div:nth-child(4) small{color:var(--navy)}
+h2{word-break:auto-phrase}
+
+/* ---------- env list ---------- */
+.env div{display:flex;gap:14px;align-items:flex-start;background:#fff;border-radius:16px;padding:16px;margin-bottom:10px}
+.env .ck{flex:none;width:30px;height:30px;border-radius:50%;border:2.5px solid #c3cce0;position:relative;transition:.4s}
+.env .ck::after{content:"";position:absolute;left:8px;top:6px;width:10px;height:6px;border-left:3px solid #fff;border-bottom:3px solid #fff;transform:rotate(-45deg) scale(0);transition:.3s .15s}
+.env div.on .ck{background:var(--blue);border-color:var(--blue)}
+.env div.on .ck::after{transform:rotate(-45deg) scale(1)}
+.env b{display:block;font-size:15px;line-height:1.5}
+.env small{color:var(--muted);font-size:13px}
+
+/* ---------- stella ---------- */
+.stella{background:radial-gradient(120% 120% at 0% 0%,#2a5bb0,var(--navy) 70%);color:#fff;border-radius:24px;padding:26px 22px;overflow:hidden;position:relative}
+.stella::before{content:"";position:absolute;width:220px;height:220px;right:-60px;top:-60px;border-radius:50%;background:radial-gradient(rgba(242,181,68,.5),transparent 70%);animation:glow 5s ease-in-out infinite}
+@keyframes glow{50%{transform:scale(1.25);opacity:.6}}
+.stella h3{font-size:22px;line-height:1.4;position:relative}
+.stella h3 small{display:block;font-size:12px;color:var(--gold);letter-spacing:.15em}
+.stella ul{margin-top:16px;position:relative}
+.stella li{list-style:none;padding:12px 0;border-top:1px solid rgba(255,255,255,.15);font-size:14px;font-weight:700}
+.stella .models{display:flex;gap:8px;margin-top:14px;position:relative;flex-wrap:wrap}
+.stella .models span{background:rgba(255,255,255,.12);padding:6px 12px;border-radius:99px;font-size:12px;font-weight:700;animation:float 4s ease-in-out infinite}
+.stella .models span:nth-child(2){animation-delay:.6s}.stella .models span:nth-child(3){animation-delay:1.2s}.stella .models span:nth-child(4){animation-delay:1.8s}
+
+/* ---------- summary ---------- */
+#summary{background:linear-gradient(180deg,var(--navy),#16264a);color:#fff}
+.pt{display:flex;gap:16px;align-items:flex-start;padding:22px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+.pt .big{font-family:Inter,sans-serif;font-weight:900;font-size:56px;line-height:.9;color:var(--gold)}
+.pt p{font-size:18px;font-weight:700;line-height:1.6}
+.ask{margin-top:30px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:var(--radius);padding:20px}
+.ask h3{font-size:17px;line-height:1.6;margin-bottom:12px}
+.pick{display:flex;flex-wrap:wrap;gap:8px}
+.pick button{border:1.5px solid rgba(255,255,255,.3);border-radius:99px;padding:8px 14px;font-size:13px;font-weight:700;transition:.25s}
+.pick button.on{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.pick-msg{font-size:13px;color:#b9c6e4;margin-top:12px;min-height:1.5em}
+
+/* ---------- service ---------- */
+.svc{display:grid;gap:12px}
+.svc .card{background:#fff;border-radius:var(--radius);padding:20px;box-shadow:0 6px 20px rgba(31,42,68,.07)}
+.svc .card small{font-family:Inter,sans-serif;color:var(--blue);font-weight:900;letter-spacing:.12em;font-size:11px}
+.svc h3{font-size:19px;margin:2px 0 8px}
+.svc li{list-style:none;font-size:14px;padding:4px 0 4px 20px;position:relative}
+.svc li::before{content:"";position:absolute;left:2px;top:13px;width:8px;height:8px;border-radius:50%;background:var(--gold)}
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+.feat div{background:var(--sky);border-radius:14px;padding:12px 8px;text-align:center;font-size:12px;line-height:1.5}
+.feat b{display:block;font-size:13px;margin-bottom:2px}
+.feat .e{font-size:24px}
+.record{margin-top:20px;background:#fff;border-radius:var(--radius);padding:18px}
+.record h4{font-size:14px;color:var(--muted);margin-bottom:8px}
+.record li{list-style:none;font-weight:700;padding:8px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.record li:last-child{border:0;font-weight:400;color:var(--muted);font-size:13px}
+
+/* ---------- price ---------- */
+.price{display:grid;gap:12px}
+.pcard{background:#fff;border-radius:var(--radius);padding:20px;position:relative;box-shadow:0 6px 20px rgba(31,42,68,.07)}
+.pcard.best{border:2.5px solid var(--gold)}
+.pcard .rib{position:absolute;top:-12px;right:16px;background:var(--gold);color:var(--ink);font-size:12px;font-weight:900;padding:4px 12px;border-radius:99px}
+.pcard h3{font-size:18px}
+.pcard p{font-size:13px;color:var(--muted)}
+.pcard .yen{font-family:Inter,sans-serif;font-weight:900;font-size:34px;margin-top:8px;letter-spacing:-.01em}
+.pcard .yen small{font-family:"Noto Sans JP";font-size:13px;font-weight:700;color:var(--muted)}
+.pcard .save{display:inline-block;background:#fff4e0;color:var(--orange);font-weight:900;font-size:12px;padding:3px 10px;border-radius:99px;margin-top:4px}
+.pnotes{font-size:12px;color:var(--muted);margin-top:16px}
+.pnotes li{list-style:none;margin-top:4px}
+footer{background:var(--navy);color:#b9c6e4;text-align:center;padding:48px 20px 56px;font-size:13px}
+footer b{display:block;color:#fff;font-size:17px;margin-bottom:6px}
+.totop{display:inline-block;margin-top:22px;color:var(--gold);font-weight:700}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<div id="stepTag"></div>
+
+<!-- ================= HERO ================= -->
+<section id="hero">
+  <canvas id="net" aria-hidden="true"></canvas>
+  <div class="wrap hero-in">
+    <div class="hero-label">法人向け 生成AIセミナー</div>
+    <h1 class="hero-title" data-split>企業のための<br>生成AI活用セミナー</h1>
+    <p class="hero-sub">「DXは難しい」を<br><em>AIが変える。</em></p>
+    <p class="hero-meta">2026.12.4　講師：KOSモバイル株式会社　川楠</p>
+  </div>
+  <div class="scroll-hint">SCROLL<i></i></div>
+</section>
+
+<!-- ================= GOAL ================= -->
+<section class="pad" data-tag="はじめに｜本日のゴール">
+  <div class="wrap">
+    <span class="kicker rv">はじめに</span>
+    <h2 class="rv">60分後、<br>こんな状態を目指します</h2>
+    <div class="goal rv d1"><span class="num">1</span><p>生成AIがどんなものか分かる</p></div>
+    <div class="goal rv d2"><span class="num">2</span><p>自社の仕事で使える場面をイメージできる</p></div>
+    <div class="goal rv d3"><span class="num">3</span><p>頼み方のコツと、使うときの注意点が分かる</p></div>
+    <div class="goal rv d4"><span class="num">4</span><p>会社としてAIを使うための考え方を知る</p></div>
+    <h3 class="rv" style="margin-top:34px;font-size:16px">本日の流れ <span class="swipe">← スワイプ →</span></h3>
+    <div class="flow rv">
+      <div><small>STEP 1</small>知る</div><div><small>STEP 2</small>体験</div><div><small>STEP 3</small>頼み方</div><div><small>STEP 4</small>注意点</div><div><small>STEP 5</small>個人→会社</div><div><small>STEP 6</small>利用環境</div><div><small>STEP 7</small>自社では？</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MOYAMOYA ================= -->
+<section id="moya" class="pad" data-tag="はじめに｜生成AIの印象">
+  <div class="wrap">
+    <span class="kicker rv">はじめに</span>
+    <h2 class="rv">生成AIについて、<br>どんな印象をお持ちですか？</h2>
+    <div class="bubbles" id="bubbles">
+      <div class="bub" style="left:2%;top:4%">難しそう…</div>
+      <div class="bub" style="right:0;top:22%;animation-delay:-1.5s">何ができるのか分からない</div>
+      <div class="bub" style="left:6%;top:42%;animation-delay:-3s">情報漏えいが心配</div>
+      <div class="bub" style="right:2%;top:60%;animation-delay:-2s">一部の詳しい人が使うもの</div>
+      <div class="bub" style="left:0;top:80%;animation-delay:-4s">使ってみたいが、始め方が分からない</div>
+      <div class="answer"><div>どれも自然な感想です。<br><span style="color:var(--blue)">今日、この「モヤモヤ」を<br>一つずつ解消していきます。</span></div></div>
+    </div>
+    <div class="center"><button class="btn" id="clearBtn">モヤモヤを晴らす <span aria-hidden="true">✨</span></button></div>
+  </div>
+</section>
+
+<!-- ================= STEP 1 ================= -->
+<section class="step" data-scroll data-tag="STEP 1｜AIって結局何？">
+  <div class="stick"><div class="big">01</div><div class="wrap t"><small>STEP 1</small><h2>AIって、<br>結局なに？</h2><p>まずは言葉の整理から。</p></div></div>
+</section>
+
+<section class="pad" data-tag="STEP 1｜AIと生成AIの違い">
+  <div class="wrap">
+    <span class="kicker rv">AIと生成AIの違い</span>
+    <h2 class="rv">生成AIは、AIの中でも<br><strong class="mark">「つくる」</strong>が得意な技術</h2>
+    <div class="rv">
+      <svg class="venn" viewBox="0 0 340 340" role="img" aria-label="AIの中に生成AIが含まれる図">
+        <circle cx="170" cy="170" r="150" stroke="#2F6FD0"/>
+        <circle class="pulse" cx="170" cy="190" r="82"/>
+        <circle class="inner" cx="170" cy="190" r="82" stroke="#F2B544" style="fill:rgba(242,181,68,.12)"/>
+        <text x="170" y="66" text-anchor="middle" font-size="18" fill="#2F6FD0">AI（人工知能）</text>
+        <text x="170" y="92" text-anchor="middle" font-size="12" fill="#5b6782" font-weight="500">人の判断や作業を手伝う技術の総称</text>
+        <text x="170" y="186" text-anchor="middle" font-size="22" fill="#1F2A44">生成AI</text>
+        <text x="170" y="210" text-anchor="middle" font-size="12" fill="#5b6782" font-weight="500">文章やアイデアを</text>
+        <text x="170" y="227" text-anchor="middle" font-size="12" fill="#5b6782" font-weight="500">「新しくつくる」AI</text>
+      </svg>
+    </div>
+    <div class="ex2 rv">
+      <div><b>AI全般の例</b>迷惑メールの自動振り分け、商品のおすすめ表示</div>
+      <div><b>生成AIの例</b>メールの下書き、文章の要約、アイデア出し</div>
+    </div>
+    <p class="note rv">※現在は複数の生成AIサービスやAIモデル（AIの“頭脳”）があります。例：ChatGPT、Claude、Gemini など</p>
+  </div>
+</section>
+
+<section class="pad" style="background:#eaf0fa" data-tag="STEP 1｜検索と生成AIの違い">
+  <div class="wrap">
+    <span class="kicker rv">検索と生成AIの違い</span>
+    <h2 class="rv">「探す」と「つくる」<br>実際に比べてみましょう</h2>
+    <div class="tabs rv" id="demoTabs"><button class="on" data-m="s">🔍 検索</button><button data-m="a">✨ 生成AI</button></div>
+    <div class="phone rv" id="demo">
+      <div class="inputbox"><span class="ic" id="demoIc"></span><span id="demoIn" class="caret"></span></div>
+      <div id="demoOut"></div>
+    </div>
+    <div class="panel-foot rv">
+      <div><b>検索が得意</b>情報源をたどる・最新情報を調べる</div>
+      <div><b>生成AIが得意</b>下書き・要約・アイデア出し</div>
+    </div>
+    <div class="callout rv">どちらが正しいかではなく、目的に応じて使い分けるもの。<small>どちらも、最後は人が確かめます。</small></div>
+  </div>
+</section>
+
+<!-- ================= STEP 2 ================= -->
+<section class="step" data-scroll data-tag="STEP 2｜仕事でAIを使うとどうなる？">
+  <div class="stick"><div class="big">02</div><div class="wrap t"><small>STEP 2</small><h2>仕事でAIを使うと<br>どうなる？</h2><p>「ゼロから考える時間」が短くなります。</p></div></div>
+</section>
+
+<section class="pad" data-tag="STEP 2｜生成AIでできること">
+  <div class="wrap">
+    <span class="kicker rv">生成AIでできること</span>
+    <h2 class="rv">カードをタップして<br>使い方の例を見てみよう</h2>
+    <div class="grid6">
+      <div class="flip rv"><div class="in2"><div class="f"><span class="ico">✉️</span>メール・案内文の下書き<small>タップ</small></div><div class="b"><small>たとえば</small>お客様へのお知らせ文のたたき台</div></div></div>
+      <div class="flip rv d1"><div class="in2"><div class="f"><span class="ico">📄</span>文章の要約・整理<small>タップ</small></div><div class="b"><small>たとえば</small>長い報告書を3行にまとめる</div></div></div>
+      <div class="flip rv"><div class="in2"><div class="f"><span class="ico">💡</span>アイデア出し<small>タップ</small></div><div class="b"><small>たとえば</small>イベント企画の案を10個出す</div></div></div>
+      <div class="flip rv d1"><div class="in2"><div class="f"><span class="ico">🗂️</span>資料の構成づくり<small>タップ</small></div><div class="b"><small>たとえば</small>提案書の目次案をつくる</div></div></div>
+      <div class="flip rv"><div class="in2"><div class="f"><span class="ico">📝</span>議事録・メモの整理<small>タップ</small></div><div class="b"><small>たとえば</small>走り書きメモを議事録の形に</div></div></div>
+      <div class="flip rv d1"><div class="in2"><div class="f"><span class="ico">🔁</span>文章の言い換え<small>タップ</small></div><div class="b"><small>たとえば</small>やさしい表現・丁寧な表現に</div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="pad" style="background:#eaf0fa" data-tag="STEP 2｜業務活用の具体例">
+  <div class="wrap">
+    <span class="kicker rv">業務活用の具体例</span>
+    <h2 class="rv">あなたの部署では？</h2>
+    <div class="tabs rv" id="deptTabs"><button class="on" data-d="0">営業</button><button data-d="1">総務</button><button data-d="2">管理職</button></div>
+    <div class="dept rv"><ul id="deptList"></ul></div>
+    <div class="callout rv">共通点：<br>「書く・まとめる・考える」仕事の<span style="color:var(--gold)">“最初の一歩”</span>をAIが手伝う</div>
+  </div>
+</section>
+
+<section class="pad" data-tag="STEP 2｜実演：ある日の業務から">
+  <div class="wrap">
+    <span class="kicker rv">実演：ある日の業務から</span>
+    <h2 class="rv">こんな仕事、頼まれたら？</h2>
+    <div class="chat" data-chat>
+      <div class="msg boss"><span class="who">上司</span>来月開催する法人向けAIセミナーの案内メール案を作成してもらえますか？</div>
+      <div class="msg me"><span class="who">あなた</span>（どう書けばいいかな…）</div>
+    </div>
+    <p class="rv" style="margin-top:26px;font-weight:700">今日はこの仕事を、生成AIと一緒に進めてみます。</p>
+    <div class="steps3">
+      <div class="rv"><span class="num">1</span>まずは一言で頼んでみる</div>
+      <div class="rv d1"><span class="num">2</span>条件を伝えて頼み直す</div>
+      <div class="rv d2"><span class="num">3</span>そのまま使ってよいか考える</div>
+    </div>
+  </div>
+</section>
+
+<section class="pad" style="background:#eaf0fa" data-tag="STEP 2｜まずは一言で頼んでみる">
+  <div class="wrap">
+    <span class="kicker rv">① まずは一言で頼んでみる</span>
+    <h2 class="rv">AIに一言だけ<br>お願いしてみると…</h2>
+    <div class="chat" data-chat>
+      <div class="msg user">法人のお客様向けにAIセミナーの案内メールを作成してください。</div>
+      <div class="msg ai" data-type="件名：AIセミナー開催のご案内&#10;&#10;平素より格別のお引き立てを賜り、誠にありがとうございます。このたび、AIの基礎から最新動向までをご紹介するセミナーを開催いたします。ビジネスにおけるAI活用の可能性について、ぜひこの機会にご参加ください。&#10;日時：〇月〇日（〇）　会場：〇〇"><span class="typing"><i></i><i></i><i></i></span></div>
+    </div>
+    <h3 class="rv" style="margin-top:28px;font-size:16px">🤔 気づくこと</h3>
+    <div class="tags rv"><span>誰向けか分からない</span><span>参加するメリットがぼんやり</span><span>どの会社にも送れる文面</span></div>
+    <div class="callout rv">文章はすぐできる。<br>でも、内容は<span style="color:var(--gold)">一般的</span>になりやすい。</div>
+  </div>
+</section>
+
+<!-- ================= STEP 3 ================= -->
+<section class="step" data-scroll data-tag="STEP 3｜AIへの頼み方で結果が変わる">
+  <div class="stick"><div class="big">03</div><div class="wrap t"><small>STEP 3</small><h2>頼み方で、<br>結果が変わる</h2><p>同じAIでも、伝え方ひとつで別物に。</p></div></div>
+</section>
+
+<section class="pad" data-tag="STEP 3｜条件を伝えて頼み直す">
+  <div class="wrap">
+    <span class="kicker rv">② 条件を伝えて頼み直す</span>
+    <h2 class="rv">スイッチで<br>ビフォー・アフターを比較</h2>
+    <div class="msg user in rv" style="max-width:100%;margin-bottom:22px"><span class="who">追加した指示</span>対象は、AIに興味はあるものの、まだ業務で十分に活用できていない企業です。管理職向けで、AI初心者でも参加しやすい表現にしてください。</div>
+    <div class="switch rv"><span class="l on" id="lb">最初の回答</span><button class="tg" id="baTg" aria-label="条件を伝えた後の回答に切り替え"></button><span class="l" id="la">条件を伝えた後</span></div>
+    <div class="ba rv" id="ba">
+      <span class="badge" id="baBadge">BEFORE</span>
+      <div class="swap" id="baBody"></div>
+      <div class="meter">
+        <div class="row"><span>対象の明確さ</span></div><div class="track"><div class="fill" data-k="0"></div></div>
+        <div class="row"><span>メリットの具体性</span></div><div class="track"><div class="fill" data-k="1"></div></div>
+        <div class="row"><span>初心者へのやさしさ</span></div><div class="track"><div class="fill" data-k="2"></div></div>
+      </div>
+    </div>
+    <div class="callout rv">目的・対象者・条件を伝えると、<br>回答が<span style="color:var(--gold)">「自分たちの仕事向け」</span>に変わる。</div>
+  </div>
+</section>
+
+<section class="pad" style="background:#eaf0fa" data-tag="STEP 3｜頼み方の基本は3つ">
+  <div class="wrap">
+    <span class="kicker rv">AIへの頼み方の基本</span>
+    <h2 class="rv">人に仕事を頼むときと<br>同じ<strong class="mark">3つ</strong>だけ</h2>
+    <p class="lead rv">タップして、指示文を組み立ててみましょう。</p>
+    <div class="pb-chips rv" id="pb">
+      <button class="chip" data-i="0"><span class="n">1</span><span><b>何をしてほしいか</b><small>例：案内メールを作成して</small></span></button>
+      <button class="chip" data-i="1"><span class="n">2</span><span><b>誰向けなのか</b><small>例：AI初心者の管理職向けに</small></span></button>
+      <button class="chip" data-i="2"><span class="n">3</span><span><b>どのような条件があるか</b><small>例：やさしい表現で、400字程度で</small></span></button>
+    </div>
+    <div class="prompt rv" id="pbOut"><small>あなたの指示文</small><span id="pbText" style="color:#8696bd">↑ 上の3つをタップ</span></div>
+    <div class="tip rv"><span>💬</span><span><b>コツ：</b>一度で完璧を目指さず、「もう少し短く」「もっと丁寧に」とやりとりしながら直してOK。</span></div>
+    <p class="note rv">※こうした指示の工夫は「プロンプトエンジニアリング」とも呼ばれますが、まずはこの3つを意識すれば十分です。</p>
+  </div>
+</section>
+
+<section class="pad" data-tag="STEP 3｜AIは仕事のパートナー">
+  <div class="wrap">
+    <span class="kicker rv">AIは仕事のパートナー</span>
+    <h2 class="rv">魔法の道具ではなく、<br>一緒に進める支援ツール</h2>
+    <div class="partner">
+      <div class="h rv"><div class="face">🧑‍💼</div><h3>人が行うこと</h3><ul><li>目的を決める</li><li>条件を伝える</li><li>回答を確認する</li><li>最終的に判断する</li></ul></div>
+      <div class="a rv d2"><div class="face">🤖</div><h3>AIが支援すること</h3><ul><li>文章の下書き</li><li>情報の整理</li><li>アイデアの提示</li><li>作業時間の短縮</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= STEP 4 ================= -->
+<section class="step" data-scroll data-tag="STEP 4｜便利。でも、その使い方は大丈夫？">
+  <div class="stick"><div class="big">04</div><div class="wrap t"><small>STEP 4</small><h2>便利。でも、<br>その使い方は大丈夫？</h2><p>ちょっと立ち止まって考えてみましょう。</p></div></div>
+</section>
+
+<section id="quiz" class="pad" data-tag="STEP 4｜考えてみよう">
+  <div class="wrap">
+    <span class="kicker rv" style="background:rgba(242,181,68,.2);color:var(--gold)">QUIZ</span>
+    <p class="q rv">先ほどの案内メールに、<br>お客様の名前や会社の情報を<br>入力してもよいでしょうか？</p>
+    <div class="timer rv">
+      <button class="ring" id="ringBtn" aria-label="30秒タイマーを開始"><svg width="64" height="64"><circle class="bgc" cx="32" cy="32" r="28"/><circle class="fg" id="ringFg" cx="32" cy="32" r="28"/></svg><b id="ringNum">30</b></button>
+      <span style="font-size:14px;color:#b9c6e4">タップで30秒タイマー。<br>考えたら、下から選んでください。</span>
+    </div>
+    <div class="choices rv" id="choices">
+      <button class="choice" data-c="o"><b>○</b><small>入力してよい</small></button>
+      <button class="choice" data-c="t"><b>△</b><small>場合による</small></button>
+      <button class="choice" data-c="x"><b>×</b><small>入力しない方がよい</small></button>
+    </div>
+    <div class="qans" id="qans"><div class="box">
+      <h3>考え方のポイント</h3>
+      <p style="font-size:14px">お客様の名前や会社の情報は、<b>個人情報・お客様情報</b>にあたります。入力してよいかは、<b>会社のルール</b>と<b>使っているAIの環境</b>（入力した情報がどう扱われるか）によって変わります。</p>
+      <ul><li>ルールや環境が分からないなら、入力しない</li><li>「〇〇株式会社」→「A社」のように置き換えて使う</li><li>会社として安全な環境とルールを整えることが大切</li></ul>
+    </div></div>
+  </div>
+</section>
+
+<section class="pad" data-tag="STEP 4｜4つの注意点">
+  <div class="wrap">
+    <span class="kicker rv">生成AIを使うときの4つの注意点</span>
+    <h2 class="rv">怖がらなくて大丈夫。<br>正しく使うための「基本」</h2>
+    <div class="caut">
+      <div class="rv"><span class="num">1</span><b>AIの回答は、必ずしも正しいとは限らない</b><small>もっともらしい誤りを含むことも</small></div>
+      <div class="rv d1"><span class="num">2</span><b>外部へ出す前に、人が確認する</b><small>お客様や社外に届く文章は特に</small></div>
+      <div class="rv d2"><span class="num">3</span><b>入力してよい情報かを考える</b><small>個人情報・お客様情報・社外秘など</small></div>
+      <div class="rv d3"><span class="num">4</span><b>最終的な判断をAI任せにしない</b><small>決めるのも、責任を持つのも人</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="pad" style="background:#eaf0fa" data-tag="STEP 4｜回答をそのまま使わない">
+  <div class="wrap">
+    <span class="kicker rv">③ そのまま使ってよいか考える</span>
+    <h2 class="rv">AIの回答を<br>そのまま使わない</h2>
+    <div class="vflow" id="vflow" data-scroll>
+      <span class="prog"></span>
+      <div>AIが回答する</div><div>人が内容を確認する</div><div>根拠や事実を確認する</div><div>修正する</div><div class="last">業務で利用する</div>
+    </div>
+    <div class="callout rv">人による確認が、<br>最後の品質を決める。</div>
+    <h3 class="rv" style="margin-top:30px;font-size:16px">✅ 案内メールなら、たとえば…（チェックしてみよう）</h3>
+    <div class="checks rv" id="checks">
+      <label><input type="checkbox">日時・会場・申込方法は正しいか</label>
+      <label><input type="checkbox">会社として言ってよい表現か</label>
+      <label><input type="checkbox">誇張や言い切りすぎはないか</label>
+      <label><input type="checkbox">宛名や敬語は適切か</label>
+      <div class="done">🎉 送信前チェック完了！</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= STEP 5 ================= -->
+<section class="step" data-scroll data-tag="STEP 5｜個人で使うAIと会社で使うAI">
+  <div class="stick"><div class="big">05</div><div class="wrap t"><small>STEP 5</small><h2>個人で使うAIと<br>会社で使うAI</h2><p>同じでしょうか？</p></div></div>
+</section>
+
+<section class="pad" data-tag="STEP 5｜視点を変える">
+  <div class="wrap">
+    <span class="kicker rv">視点を変える</span>
+    <h2 class="rv">スイッチで<br>視点を切り替えてみよう</h2>
+    <div class="switch rv"><span class="l on" id="pl">個人利用</span><button class="tg" id="pcTg" aria-label="会社での利用に切り替え"></button><span class="l" id="pr">会社での利用</span></div>
+    <div class="pc rv">
+      <div class="side left" id="pcL"><h3>👤 個人利用</h3><ul><li>便利そうだから試してみる</li><li>自分の判断で使う</li><li>自分の業務を効率化する</li></ul></div>
+      <div class="side right company hide" id="pcR"><h3>🏢 会社での利用</h3><ul><li>どの業務で使うか</li><li>どの情報を扱うか</li><li>社員がどの環境を利用するか</li><li>どのようなルールで使うか</li><li>どのように社内へ広げるか</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="pad" style="background:#eaf0fa" data-tag="STEP 5｜個人利用から組織活用へ">
+  <div class="wrap">
+    <span class="kicker rv">個人利用から組織活用へ</span>
+    <h2 class="rv">使える<strong class="mark">人</strong>を増やすだけでなく、<br>会社として<br>使える<strong class="mark">状態</strong>をつくる</h2>
+    <div class="rv"><div class="stairs">
+      <div><small>STEP 1</small>個人がそれぞれ試す</div>
+      <div><small>STEP 2</small>業務での活用方法を整理する</div>
+      <div><small>STEP 3</small>利用ルールと環境を整える</div>
+      <div><small>STEP 4</small>会社全体で活用する</div>
+    </div></div>
+  </div>
+</section>
+
+<!-- ================= STEP 6 ================= -->
+<section class="step" data-scroll data-tag="STEP 6｜企業でAIを活用する環境">
+  <div class="stick"><div class="big">06</div><div class="wrap t"><small>STEP 6</small><h2>企業でAIを<br>活用する環境</h2><p>「何を使うか」＋「どんな環境で使うか」</p></div></div>
+</section>
+
+<section class="pad" data-tag="STEP 6｜企業向けAI環境を考える">
+  <div class="wrap">
+    <span class="kicker rv">企業向けAI環境を考える</span>
+    <h2 class="rv">会社で使うなら、<br>この6つをチェック</h2>
+    <div class="env" id="env">
+      <div class="rv"><span class="ck"></span><span><b>利用するAIや利用環境</b><small>どのAIを、どこで使うか</small></span></div>
+      <div class="rv"><span class="ck"></span><span><b>アカウントや利用者の管理</b><small>誰が使っているかを把握できるか</small></span></div>
+      <div class="rv"><span class="ck"></span><span><b>業務情報の取り扱い</b><small>入力した情報の扱いを確認できるか</small></span></div>
+      <div class="rv"><span class="ck"></span><span><b>社員が迷わず使える仕組み</b><small>「何を使えばいいか」で迷わないか</small></span></div>
+      <div class="rv"><span class="ck"></span><span><b>複数のAIモデルを活用できる環境</b><small>一つのモデルだけに限定されないか</small></span></div>
+      <div class="rv"><span class="ck"></span><span><b>導入後の教育や活用支援</b><small>学び、社内に広げる仕組みがあるか</small></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="pad" style="background:#eaf0fa" data-tag="STEP 6｜Stella AI for Biz">
+  <div class="wrap">
+    <span class="kicker rv">企業向けAI活用の選択肢の一つ</span>
+    <div class="stella rv">
+      <h3><small>FOR BUSINESS</small>Stella AI for Biz</h3>
+      <div class="models"><span>モデルA</span><span>モデルB</span><span>モデルC</span><span>＋</span></div>
+      <ul>
+        <li>企業として管理された環境でAIを利用する、という考え方</li>
+        <li>複数のAIモデルを利用でき、一つのモデルに限定されない</li>
+        <li>どのモデルを使うべきか悩みすぎず、業務活用を進められる</li>
+      </ul>
+    </div>
+    <p class="note rv">※機能・仕様・料金・セキュリティ・データの取り扱い等の詳細は、正式な最新資料でご確認ください。</p>
+  </div>
+</section>
+
+<!-- ================= STEP 7 SUMMARY ================= -->
+<section id="summary" class="pad" data-tag="STEP 7｜まとめ">
+  <div class="wrap">
+    <span class="kicker rv" style="background:rgba(242,181,68,.2);color:var(--gold)">STEP 7｜まとめ</span>
+    <h2 class="rv">本日の3つのポイント</h2>
+    <div class="pt rv"><span class="big">1</span><p>AIは、一部の詳しい人だけが使うものではない</p></div>
+    <div class="pt rv"><span class="big">2</span><p>AIは便利だが、回答や判断を任せきりにしない</p></div>
+    <div class="pt rv"><span class="big">3</span><p>会社で使うなら、使い方だけでなく利用環境も考える</p></div>
+    <div class="ask rv">
+      <h3>あなたの会社なら、<br>どの業務からAIを使ってみたいですか？</h3>
+      <div class="pick" id="pick"><button>メール作成</button><button>議事録</button><button>資料づくり</button><button>企画・アイデア</button><button>マニュアル</button><button>FAQ・問い合わせ</button><button>文章チェック</button></div>
+      <p class="pick-msg" id="pickMsg">タップして選んでみましょう（複数OK）</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SERVICE ================= -->
+<section class="pad" data-tag="企業・団体向け 個別AIサポート">
+  <div class="wrap">
+    <span class="kicker rv">FOR BUSINESS</span>
+    <h2 class="rv">企業・団体向け<br>個別AIサポートのご案内</h2>
+    <p class="lead rv">今日学んだAIを、貴社の業務で「本当に使える」ものに。業種やチームの状況に合わせた個別セミナーを実施します。</p>
+    <div class="svc">
+      <div class="card rv"><small>STEP 1</small><h3>導入セミナー</h3><ul><li>AIの基礎的な使い方をわかりやすく解説</li><li>お使いのAIサービスの様々な機能を紹介</li><li>日々の業務で役立つ使い方を実演</li></ul></div>
+      <div class="card rv d1"><small>STEP 2</small><h3>活用セミナー</h3><ul><li>事前ヒアリングで現状の課題を整理</li><li>貴社・チームに合った使い方をご提案</li><li>一歩進んだ、実践的な利用方法を習得</li></ul></div>
+    </div>
+    <div class="feat rv">
+      <div><span class="e">🧩</span><b>サービス不問</b>ChatGPT・Gemini・Copilot など</div>
+      <div><span class="e">🏢</span><b>選べる形式</b>現地・オンライン</div>
+      <div><span class="e">⏱️</span><b>1〜3時間</b>ご要望に合わせて</div>
+    </div>
+    <div class="record rv"><h4>これまでの実施実績</h4><ul><li>🎓 奈良教育大学（県内の学校教員向け）</li><li>👘 京都の着物レンタル会社</li><li>📦 滋賀の梱包会社</li><li>教育・製造・サービスなど幅広い業種で実施</li></ul></div>
+  </div>
+</section>
+
+<section class="pad" style="background:#eaf0fa" data-tag="料金プラン">
+  <div class="wrap">
+    <span class="kicker rv">PRICE</span>
+    <h2 class="rv">料金プラン</h2>
+    <p class="lead rv">1回あたりの料金（税込）</p>
+    <div class="tabs rv" id="priceTabs"><button class="on" data-t="0">🏢 現地タイプ</button><button data-t="1">💻 オンライン</button></div>
+    <div class="price">
+      <div class="pcard rv"><h3>導入セミナー</h3><p>AIの基礎から、サービスの機能や便利な使い方まで</p><div class="yen">¥<span data-p="55000,33000">55,000</span> <small>/回</small></div></div>
+      <div class="pcard rv"><h3>活用セミナー</h3><p>課題ヒアリングをもとに、貴社に合った一歩進んだ活用法を</p><div class="yen">¥<span data-p="77000,44000">77,000</span> <small>/回</small></div></div>
+      <div class="pcard best rv"><span class="rib">セットでお得</span><h3>トータルセミナー</h3><p>導入＋活用の2回セット。基礎から実践まで一気通貫で</p><div class="yen">¥<span data-p="110000,66000">110,000</span> <small>/回</small></div><span class="save">¥<span data-p="22000,11000">22,000</span> お得</span></div>
+    </div>
+    <ul class="pnotes rv">
+      <li>※ 料金はすべて税込・1回あたりの金額です</li>
+      <li>※ 実施時間は1〜3時間（ご相談のうえ決定）。時間による料金の変動はありません</li>
+      <li>※ 現地タイプの交通費は料金に含まれています</li>
+      <li>※ ご利用中のAIサービスの種類を問わず対応いたします</li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <b>お問い合わせ・ご相談は弊社営業担当まで</b>
+  KOSモバイル株式会社<br>企業のための生成AI活用セミナー｜2026.12.4
+  <br><a href="#hero" class="totop">↑ ページの先頭へ</a>
+</footer>
+
+<script>
+(() => {
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+/* hero title split */
+$$('[data-split]').forEach(el => {
+  let i = 0;
+  el.innerHTML = el.innerHTML.split(/(<br>)/).map(part => part === '<br>' ? part :
+    [...part].map(c => `<span style="animation-delay:${0.3 + (i++) * 0.06}s">${c}</span>`).join('')).join('');
+});
+
+/* hero network canvas */
+const cv = $('#net'), cx = cv.getContext('2d');
+let W, H, pts = [];
+function size() {
+  const dpr = Math.min(devicePixelRatio || 1, 2);
+  W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const n = Math.round(W * H / 9000);
+  pts = Array.from({ length: n }, () => ({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .35, vy: (Math.random() - .5) * .35, r: Math.random() * 1.8 + .6 }));
+}
+size(); addEventListener('resize', size);
+let heroVisible = true;
+function draw() {
+  if (heroVisible) {
+    cx.clearRect(0, 0, W, H);
+    for (const p of pts) {
+      p.x += p.vx; p.y += p.vy;
+      if (p.x < 0 || p.x > W) p.vx *= -1; if (p.y < 0 || p.y > H) p.vy *= -1;
+    }
+    for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) {
+      const a = pts[i], b = pts[j], d = Math.hypot(a.x - b.x, a.y - b.y);
+      if (d < 110) { cx.strokeStyle = `rgba(120,160,240,${(1 - d / 110) * .35})`; cx.lineWidth = 1; cx.beginPath(); cx.moveTo(a.x, a.y); cx.lineTo(b.x, b.y); cx.stroke(); }
+    }
+    for (const p of pts) { cx.fillStyle = p.r > 2 ? '#F2B544' : 'rgba(200,220,255,.85)'; cx.beginPath(); cx.arc(p.x, p.y, p.r, 0, 7); cx.fill(); }
+  }
+  if (!reduce) requestAnimationFrame(draw);
+}
+draw();
+
+/* reveal on view */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .18, rootMargin: '0px 0px -40px 0px' });
+$$('.rv').forEach(el => io.observe(el));
+
+/* one-shot triggers */
+function onView(el, fn, th = .4) {
+  const o = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { o.disconnect(); fn(); } }), { threshold: th });
+  o.observe(el);
+}
+
+/* scroll progress, step tag, scroll-driven vars */
+const bar = $('#bar'), tag = $('#stepTag'), tagged = $$('[data-tag]'), scrollers = $$('[data-scroll]');
+const flowItems = $$('#vflow > div');
+function onScroll() {
+  const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+  bar.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
+  heroVisible = y < innerHeight;
+  let cur = '';
+  for (const s of tagged) { if (s.getBoundingClientRect().top < innerHeight * .4) cur = s.dataset.tag; }
+  if (cur) { if (tag.textContent !== cur) tag.textContent = cur; tag.classList.add('show'); } else tag.classList.remove('show');
+  for (const s of scrollers) {
+    const r = s.getBoundingClientRect();
+    let p;
+    if (s.classList.contains('step')) p = (-r.top + innerHeight * .5) / (r.height);
+    else p = (innerHeight * .6 - r.top) / r.height;
+    p = Math.max(0, Math.min(1, p));
+    s.style.setProperty('--p', p.toFixed(3));
+    if (s.id === 'vflow') flowItems.forEach((d, i) => d.classList.toggle('lit', p >= i / (flowItems.length - 1) - .02));
+  }
+}
+addEventListener('scroll', () => requestAnimationFrame(onScroll), { passive: true }); onScroll();
+
+/* moyamoya */
+$('#clearBtn').addEventListener('click', e => {
+  const b = $('#bubbles'); b.classList.toggle('clear');
+  e.currentTarget.innerHTML = b.classList.contains('clear') ? 'もう一度見る ↺' : 'モヤモヤを晴らす <span aria-hidden="true">✨</span>';
+});
+
+/* typewriter */
+async function typeInto(el, text, speed = 28) {
+  el.textContent = '';
+  if (reduce) { el.textContent = text; return; }
+  for (const c of text) { el.textContent += c; await sleep(c === '\n' ? speed * 4 : speed); }
+}
+
+/* search vs AI demo */
+const demoIn = $('#demoIn'), demoOut = $('#demoOut'), demoIc = $('#demoIc');
+let demoRun = 0;
+const results = [['example-seminar.jp', 'AIセミナー案内文の書き方と例文集'], ['bizmail-template.com', '【例文あり】セミナー案内メールのテンプレート'], ['marketing-note.jp', '集客できるセミナー告知文 5つのコツ']];
+async function runDemo(mode) {
+  const id = ++demoRun;
+  demoOut.innerHTML = '';
+  demoIc.style.display = mode === 's' ? '' : 'none';
+  await typeInto(demoIn, mode === 's' ? 'AIセミナー 案内文 例' : 'AIセミナーの案内文を書いて', 70);
+  if (id !== demoRun) return;
+  await sleep(400);
+  if (mode === 's') {
+    const wrap = document.createElement('div'); wrap.className = 'results'; demoOut.appendChild(wrap);
+    for (const [u, t] of results) {
+      if (id !== demoRun) return;
+      const d = document.createElement('div'); d.className = 'res'; d.innerHTML = `<i>${u}</i><b>${t}</b><span></span>`; wrap.appendChild(d);
+      await sleep(60); d.classList.add('in'); await sleep(380);
+    }
+    const p = document.createElement('p'); p.className = 'note'; p.textContent = '→ 関連するWebページの一覧が出る（自分で読んで探す）'; demoOut.appendChild(p);
+  } else {
+    const o = document.createElement('div'); o.className = 'aiout'; demoOut.appendChild(o);
+    await typeInto(o, '件名：生成AI活用セミナーのご案内\n\n〇〇株式会社\nご担当者様\n\nいつもお世話になっております。\nこのたび「企業のための生成AI活用セミナー」を開催いたします。AIの基本から業務での使い方まで…', 22);
+    if (id !== demoRun) return;
+    const p = document.createElement('p'); p.className = 'note'; p.textContent = '→ 文章の下書きそのものができる'; demoOut.appendChild(p);
+  }
+}
+$$('#demoTabs button').forEach(b => b.addEventListener('click', () => {
+  $$('#demoTabs button').forEach(x => x.classList.toggle('on', x === b)); runDemo(b.dataset.m);
+}));
+onView($('#demo'), () => runDemo('s'));
+
+/* flip cards */
+$$('.flip').forEach(f => f.addEventListener('click', () => f.classList.toggle('open')));
+
+/* dept tabs */
+const depts = [['お客様への案内メール', '提案内容の整理', 'ヒアリング項目の作成'], ['社内案内文', 'マニュアルの下書き', 'FAQの整理'], ['会議の論点整理', '施策案のアイデア出し', '部下へ説明する文章の下書き']];
+function showDept(i) { $('#deptList').innerHTML = depts[i].map(t => `<li>${t}</li>`).join(''); }
+$$('#deptTabs button').forEach(b => b.addEventListener('click', () => { $$('#deptTabs button').forEach(x => x.classList.toggle('on', x === b)); showDept(+b.dataset.d); }));
+showDept(0);
+
+/* chats */
+$$('[data-chat]').forEach(chat => onView(chat, async () => {
+  for (const m of $$('.msg', chat)) {
+    m.classList.add('in');
+    if (m.dataset.type) { await sleep(1300); await typeInto(m, m.dataset.type, 24); }
+    else await sleep(900);
+  }
+}, .3));
+
+/* before / after */
+const BA = [
+  { badge: 'BEFORE', html: '<div class="subj">件名：AIセミナー開催のご案内</div><div class="body">AIの最新動向をご紹介…<br><br>→ 誰向けか分かりにくい</div>', m: [20, 25, 30] },
+  { badge: 'AFTER', html: '<div class="subj">件名：<mark>【管理職の方向け】AI初心者でも安心</mark>｜仕事で使える生成AI入門セミナーのご案内</div><div class="body">「AIに興味はあるけれど、業務でどう使えばよいか分からない」――そのようなお悩みはありませんか。<br>本セミナーでは、<mark>専門知識がなくても分かるよう</mark>、<mark>身近な業務の例</mark>で生成AIの基本と活用のコツをご紹介します。</div>', m: [92, 85, 95] }
+];
+let baState = 0;
+function setBA(s, animate = true) {
+  baState = s; const body = $('#baBody');
+  $('#baTg').classList.toggle('on', s === 1); $('#lb').classList.toggle('on', s === 0); $('#la').classList.toggle('on', s === 1);
+  $('#ba').classList.toggle('after', s === 1); $('#baBadge').textContent = BA[s].badge;
+  const apply = () => { body.innerHTML = BA[s].html; body.classList.remove('fade'); $$('#ba .fill').forEach((f, i) => f.style.width = BA[s].m[i] + '%'); };
+  if (animate) { body.classList.add('fade'); setTimeout(apply, 300); } else apply();
+}
+setBA(0, false);
+$('#baTg').addEventListener('click', () => setBA(1 - baState));
+onView($('#ba'), () => setTimeout(() => setBA(1), 2200), .6);
+
+/* prompt builder */
+const parts = ['AIセミナーの案内メールを作成してください。', 'AI初心者の管理職向けです。', 'やさしい表現で、400字程度にしてください。'];
+const on = [false, false, false];
+let last = -1;
+function renderPB() {
+  const t = $('#pbText');
+  if (!on.some(Boolean)) { t.innerHTML = '↑ 上の3つをタップ'; t.style.color = '#8696bd'; return; }
+  t.style.color = ''; t.innerHTML = parts.map((p, i) => on[i] ? `<span class="${i === last ? 'new' : ''}">${p}</span>` : '').join('');
+  if (on.every(Boolean)) t.innerHTML += '<br><span style="color:var(--gold);font-size:12px">🎯 これで「自分たち向け」の回答が返ってきます！</span>';
+}
+$$('#pb .chip').forEach(c => c.addEventListener('click', () => { const i = +c.dataset.i; on[i] = !on[i]; last = on[i] ? i : -1; c.classList.toggle('on', on[i]); renderPB(); }));
+
+/* quiz timer */
+let tmr = null;
+$('#ringBtn').addEventListener('click', () => {
+  clearInterval(tmr); let s = 30; const fg = $('#ringFg'), n = $('#ringNum');
+  const tick = () => { n.textContent = s; fg.style.strokeDashoffset = 176 * (1 - s / 30); };
+  fg.style.transition = 'stroke-dashoffset 1s linear'; tick();
+  tmr = setInterval(() => { s--; tick(); if (s <= 0) { clearInterval(tmr); n.textContent = '⏰'; } }, 1000);
+});
+$$('#choices .choice').forEach(c => c.addEventListener('click', () => {
+  $$('#choices .choice').forEach(x => { x.classList.toggle('sel', x === c); x.classList.toggle('dim', x !== c); });
+  $('#qans').classList.add('open');
+}));
+
+/* checklist */
+const cks = $$('#checks input');
+cks.forEach(c => c.addEventListener('change', () => { $('#checks .done').style.display = cks.every(x => x.checked) ? 'block' : 'none'; }));
+
+/* personal vs company */
+let pcState = 0;
+$('#pcTg').addEventListener('click', () => {
+  pcState = 1 - pcState;
+  $('#pcTg').classList.toggle('on', pcState === 1); $('#pl').classList.toggle('on', !pcState); $('#pr').classList.toggle('on', !!pcState);
+  $('#pcL').classList.toggle('hide', pcState === 1); $('#pcR').classList.toggle('hide', pcState === 0);
+});
+
+/* env checks sequential */
+onView($('#env'), () => $$('#env > div').forEach((d, i) => setTimeout(() => d.classList.add('on'), 600 + i * 450)), .3);
+
+/* summary picks */
+$$('#pick button').forEach(b => b.addEventListener('click', () => {
+  b.classList.toggle('on');
+  const sel = $$('#pick button.on').map(x => x.textContent);
+  $('#pickMsg').textContent = sel.length ? `「${sel.join('」「')}」から始めてみましょう。最初の一歩は、小さくてOK！` : 'タップして選んでみましょう（複数OK）';
+}));
+
+/* price toggle with count animation */
+function countTo(el, to) {
+  const from = +el.textContent.replace(/,/g, ''), t0 = performance.now(), dur = reduce ? 1 : 600;
+  const step = now => { const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3); el.textContent = Math.round(from + (to - from) * e).toLocaleString(); if (k < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+$$('#priceTabs button').forEach(b => b.addEventListener('click', () => {
+  $$('#priceTabs button').forEach(x => x.classList.toggle('on', x === b));
+  $$('[data-p]').forEach(el => countTo(el, +el.dataset.p.split(',')[+b.dataset.t]));
+}));
+})();
+</script>
+</body>
+</html>
